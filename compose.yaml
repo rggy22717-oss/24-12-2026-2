@@ -1,0 +1,10 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: web-demo:latest
+    container_name: web-demo
+    ports:
+      - "8080:80"
+    restart: unless-stopped
