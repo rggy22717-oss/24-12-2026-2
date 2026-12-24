@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Учебный проект по контейнеризации веб-приложения с Docker и Nginx">
+<title>ContainerLab — учебный DevOps-проект</title>
+<link rel="stylesheet" href="styles.css"><script src="app.js" defer></script>
+</head>
+<body>
+<header class="header"><a class="brand" href="#home">▦ Container<span>Lab</span></a><button class="menu-toggle" aria-expanded="false" aria-controls="nav">☰</button><nav id="nav"><a href="#concepts">Основы</a><a href="#workflow">Процесс</a><a href="#checks">Проверка</a><a href="#commands">Команды</a></nav></header>
+<main>
+<section class="hero wrap" id="home"><div><small>ПРАКТИЧЕСКАЯ ЛАБОРАТОРИЯ · DEVOPS</small><h1>Запускаем веб-проект.<br><em>Упаковываем в Docker.</em></h1><p>От обычной HTML-страницы до воспроизводимого контейнера. Подготовим структуру проекта, соберём образ и проверим сайт через браузер.</p><a class="button" href="#workflow">Посмотреть процесс →</a></div><div class="terminal"><b>TERMINAL / DOCKER</b><pre>$ docker build -t web-demo .
+Successfully built web-demo
+
+$ docker run --rm -p 8080:80 web-demo
+✓ Nginx is listening on port 80
+
+$ open http://localhost:8080
+✓ Website is available</pre></div></section>
+<div class="stats"><span><b>01</b> Dockerfile</span><span><b>02</b> Образ и контейнер</span><span><b>8080:80</b> Проброс портов</span><span><b>03</b> Проверка сайта</span></div>
+<section class="section wrap" id="concepts"><small>01 / ТЕОРИЯ</small><h2>Четыре понятия, которые важно знать.</h2><div class="grid">
+<article><i>⌘</i><h3>Dockerfile</h3><p>Текстовый сценарий сборки. Задаёт базовый образ и действия для подготовки приложения.</p><code>FROM nginx:alpine</code></article>
+<article><i>▤</i><h3>Образ</h3><p>Неизменяемый шаблон с файловой системой и настройками, из которого создаются контейнеры.</p><code>docker build -t web-demo .</code></article>
+<article><i>▣</i><h3>Контейнер</h3><p>Запущенный экземпляр образа. В нём работает веб-сервер и обслуживает запросы браузера.</p><code>docker run web-demo</code></article>
+<article><i>⇄</i><h3>Порты</h3><p>Связывают порт компьютера с портом сервиса внутри контейнера.</p><code>-p 8080:80</code></article></div>
+<div class="note"><b>Зачем нужен .dockerignore?</b> Он исключает из контекста сборки ненужные файлы: .git, node_modules, .env и системные временные данные.</div></section>
+<section class="section alt" id="workflow"><div class="wrap"><small>02 / ПРАКТИКА</small><h2>От исходников до работающего сайта.</h2><div class="two"><div class="steps">
+<div><b>01</b><section><h3>Подготовить структуру</h3><p>Проверить HTML, CSS и JavaScript. Главная страница находится в корне.</p></section></div>
+<div><b>02</b><section><h3>Создать Dockerfile</h3><p>Выбрать Nginx и скопировать файлы в каталог веб-сервера.</p></section></div>
+<div><b>03</b><section><h3>Исключить лишнее</h3><p>Добавить .dockerignore для служебных и локальных файлов.</p></section></div>
+<div><b>04</b><section><h3>Собрать и запустить</h3><p>Создать образ web-demo и опубликовать порт 8080.</p></section></div>
+<div><b>05</b><section><h3>Проверить в браузере</h3><p>Открыть localhost:8080 и проверить отображение страницы.</p></section></div></div>
+<div class="code"><label>Dockerfile</label><pre><span># Базовый веб-сервер</span>
+FROM nginx:alpine
+
+<span># Копирование сайта в каталог Nginx</span>
+COPY . /usr/share/nginx/html/
+
+<span># Порт веб-сервера</span>
+EXPOSE 80</pre><hr><label>.dockerignore</label><pre>.git
+node_modules
+.env
+.DS_Store</pre></div></div></div></section>
+<section class="section wrap" id="checks"><small>03 / ПРОВЕРКА</small><h2>Проверяем не только запуск, но и результат.</h2><div class="two">
+<div class="checklist"><h3>Контрольный список <span id="count">0 / 5</span></h3><div class="bar"><i id="progress"></i></div>
+<label><input type="checkbox"><span><b>Образ собран</b><small>Команда docker build завершилась без ошибок</small></span></label><label><input type="checkbox"><span><b>Контейнер запущен</b><small>Процесс Nginx работает внутри контейнера</small></span></label><label><input type="checkbox"><span><b>Порт опубликован</b><small>Хост 8080 связан с портом контейнера 80</small></span></label><label><input type="checkbox"><span><b>Страница открывается</b><small>Адрес localhost:8080 возвращает сайт</small></span></label><label><input type="checkbox"><span><b>Остановка проверена</b><small>Контейнер завершён после проверки</small></span></label>
+<p id="result" aria-live="polite">Отмечайте пункты после фактической проверки.</p></div>
+<aside class="issues"><h3>Типовые ошибки и решения</h3><p><b>Порт занят.</b> Выберите свободный порт хоста, например 8081:80.</p><p><b>Сайт не найден.</b> Проверьте index.html и путь COPY.</p><p><b>Образ не собирается.</b> Проверьте синтаксис Dockerfile и доступность базового образа.</p><p><b>Контейнер остановился.</b> Изучите docker logs.</p></aside></div></section>
+<section class="section alt" id="commands"><div class="wrap"><small>04 / ШПАРГАЛКА</small><h2>Команды для работы.</h2><div class="commands">
+<div><code>docker build -t web-demo .</code><button data-copy="docker build -t web-demo .">Копировать ⧉</button></div><div><code>docker run --rm -p 8080:80 web-demo</code><button data-copy="docker run --rm -p 8080:80 web-demo">Копировать ⧉</button></div><div><code>docker ps</code><button data-copy="docker ps">Копировать ⧉</button></div><div><code>docker stop <container_id></code><button data-copy="docker stop <container_id>">Копировать ⧉</button></div></div><p class="note">Дополнительно: docker compose up --build запускает сервис по compose.yaml. Остановка: docker compose down.</p></div></section>
+<section class="closing wrap"><small>ГОТОВО К ПОВТОРЕНИЮ</small><h2>Теперь проект можно запускать одинаково.</h2><p>Исходный код, конфигурация контейнера и инструкция собраны в одном репозитории.</p><a class="button" href="https://github.com/rggy22717-oss/24-12-2026-2">Открыть репозиторий ↗</a></section>
+</main><footer class="wrap">ContainerLab · Учебный проект по контейнеризации веб-приложения</footer><div id="toast" role="status"></div>
+</body></html>
